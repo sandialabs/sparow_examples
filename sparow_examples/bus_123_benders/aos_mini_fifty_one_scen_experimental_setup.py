@@ -115,7 +115,7 @@ sp = create_sp()
 sp.add_transformation(relax_second_stage, relax_dict=rd)
 solver = BendersSolver()
 
-TIME_LIMIT = 1200.0
+TIME_LIMIT = 360000
 CONVERGENCE_TOL = 1e-3
 REL_TOL = 0.01
 MAX_ITERATIONS = 1000
