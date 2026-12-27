@@ -3,6 +3,7 @@
 These examples require:
 - Egret: https://github.com/grid-parity-exchange/egret
 - pglib-opf: https://github.com/power-grid-lib/pglib-opf
+- Ipopt: https://github.com/coin-or/Ipopt
 
 ## Files
 
