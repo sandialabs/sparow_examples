@@ -1,8 +1,13 @@
+from functools import lru_cache
 from pyomo.environ import ConcreteModel, Block, Objective, ConstraintList, minimize
 from egret.parsers.matpower_parser import create_ModelData
 from egret.models.copperplate_dispatch import create_copperplate_dispatch_approx_model
 from egret.models.dcopf import create_btheta_dcopf_model
 from egret.models.acopf import create_psv_acopf_model
+
+# Read each case file once per process: many workers re-reading it from the cluster's shared
+# storage slow each other down. Callers must .clone() the result, because they modify it.
+_read_case = lru_cache(maxsize=None)(create_ModelData)
 
 
 def _build_multitime_model(
@@ -20,7 +25,8 @@ def _build_multitime_model(
     generator_names = None
 
     for time in fm.time_periods:
-        model_data = create_ModelData(test_case)
+        # model_data = create_ModelData(test_case)
+        model_data = _read_case(test_case).clone()
         model_data.data["system"]["load_mismatch_cost"] = load_mismatch_cost
         if q_load_mismatch_cost is not None:
             model_data.data["system"]["q_load_mismatch_cost"] = q_load_mismatch_cost
